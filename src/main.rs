@@ -1,28 +1,28 @@
 
 mod app;
 mod user_config;
-mod persistence;
-mod input_channel;
-mod helper;
+mod dictionary;
 
-use std::io::stdout;
+use std::io;
 
 use crate::app::App;
-use crate::persistence::{ save_user_config, load_user_config };
+use crate::user_config::persistence::{ save_user_config, load_user_config };
+use crate::dictionary::Dictionary;
+use crate::dictionary::storage::FileStorage;
 
-fn main() -> Result<(), ()>{
-    let mut user_config = user_config::UserConfig::default();
+fn main() -> Result<(), io::Error> {
+    let mut user_config = load_user_config()?;
+    let dictionary = Dictionary::<FileStorage>::new();
 
-    let mut app: App = App::new(
-        &mut user_config
+    let mut app = App::new(
+        &mut user_config,
+        &dictionary,
     );
     
-    if let Err(err) = app.run() {
-        return Err(err);
-    }
+    app.run()?;
     drop(app);
 
-    save_user_config(&user_config);
+    save_user_config(&user_config)?;
 
     Ok(())
 }

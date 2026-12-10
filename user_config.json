@@ -1,1 +1,214 @@
-{"key_set":{"t":{"active":true,"hand":"Left","finger":"Index"},"k":{"active":true,"hand":"Right","finger":"Middle"},"h":{"active":true,"hand":"Right","finger":"Index"},"a":{"active":true,"hand":"Left","finger":"Pinky"},"g":{"active":true,"hand":"Left","finger":"Index"},"x":{"active":true,"hand":"Left","finger":"Ring"},"c":{"active":true,"hand":"Left","finger":"Middle"},"y":{"active":true,"hand":"Right","finger":"Index"},"j":{"active":true,"hand":"Right","finger":"Index"},"d":{"active":true,"hand":"Left","finger":"Middle"},"r":{"active":true,"hand":"Left","finger":"Index"},"f":{"active":true,"hand":"Left","finger":"Index"},"v":{"active":true,"hand":"Left","finger":"Index"},"u":{"active":true,"hand":"Right","finger":"Index"},"o":{"active":true,"hand":"Right","finger":"Ring"},"s":{"active":true,"hand":"Left","finger":"Ring"},"n":{"active":true,"hand":"Right","finger":"Index"},"l":{"active":true,"hand":"Right","finger":"Ring"},"p":{"active":true,"hand":"Right","finger":"Pinky"},"i":{"active":true,"hand":"Right","finger":"Middle"},"e":{"active":true,"hand":"Left","finger":"Middle"},"q":{"active":true,"hand":"Left","finger":"Pinky"},"z":{"active":true,"hand":"Left","finger":"Pinky"},"b":{"active":true,"hand":"Left","finger":"Index"},"m":{"active":true,"hand":"Right","finger":"Index"},"w":{"active":true,"hand":"Left","finger":"Ring"}}}
+{
+  "key_set": {
+    "values": {
+      "f": {
+        "key": "f",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "p": {
+        "key": "p",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Pinky"
+        ]
+      },
+      "j": {
+        "key": "j",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "c": {
+        "key": "c",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Middle"
+        ]
+      },
+      "y": {
+        "key": "y",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "h": {
+        "key": "h",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "v": {
+        "key": "v",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "x": {
+        "key": "x",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Ring"
+        ]
+      },
+      "o": {
+        "key": "o",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Ring"
+        ]
+      },
+      "w": {
+        "key": "w",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Ring"
+        ]
+      },
+      "s": {
+        "key": "s",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Ring"
+        ]
+      },
+      "m": {
+        "key": "m",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "a": {
+        "key": "a",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Pinky"
+        ]
+      },
+      "u": {
+        "key": "u",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "q": {
+        "key": "q",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Pinky"
+        ]
+      },
+      "g": {
+        "key": "g",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "i": {
+        "key": "i",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Middle"
+        ]
+      },
+      "d": {
+        "key": "d",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Middle"
+        ]
+      },
+      "r": {
+        "key": "r",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "b": {
+        "key": "b",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "k": {
+        "key": "k",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Middle"
+        ]
+      },
+      "n": {
+        "key": "n",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "t": {
+        "key": "t",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "e": {
+        "key": "e",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Middle"
+        ]
+      },
+      "l": {
+        "key": "l",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Ring"
+        ]
+      },
+      "z": {
+        "key": "z",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Pinky"
+        ]
+      }
+    }
+  }
+}

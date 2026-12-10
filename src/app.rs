@@ -1,114 +1,72 @@
 
-use std::collections::HashSet;
-use std::io::{ self, Read, Write, stdout, stdin };
-use std::io::Bytes;
+mod environment;
+mod runnable;
+mod state;
 
-use termion::{AsyncReader, async_stdin};
+use std::io::{self, stdout};
+
+use termion::async_stdin;
 use termion::raw::IntoRawMode;
-use termion::raw::RawTerminal;
-use termion::event::Key;
-use termion::input::{Keys, TermRead};
+use termion::input::TermRead;
 
-use crate::user_config::{Finger, Hand, UserConfig};
-use crate::input_channel::InputChannel;
-use crate::helper::generate_str;
+use crate::app::environment::Environment;
+use crate::dictionary::storage::Storage;
+use crate::dictionary::Dictionary;
+use crate::user_config::UserConfig;
 
-pub struct App<'a> {
-    user_config: &'a mut UserConfig,
-    input_channel: InputChannel,
+use self::state::State;
+use self::runnable::Runnable;
+use self::runnable::config_page::ConfigPage;
+use self::runnable::type_page::TypePage;
 
-    stdin: Keys<AsyncReader>,
-    stdout: RawTerminal<std::io::StdoutLock<'a>>
+pub struct App<'a, S>
+    where S: Storage
+{
+    environment: Environment<'a, S>,
+    state: State
 }
 
-impl<'a> App<'a> {
-    pub fn new(user_config: &'a mut UserConfig) -> Self {
+impl<'a, S> App<'a, S> 
+    where S: Storage
+{
+    pub fn new(user_config: &'a mut UserConfig, dictionary: &'a Dictionary<S>) -> Self 
+    {
+        let stdin = async_stdin().keys();
+        let stdout = stdout().lock().into_raw_mode().unwrap();
+
+        let environment = Environment {
+            user_config, dictionary, stdin, stdout
+        };
+
         App{ 
-            user_config,
-            input_channel: InputChannel::new(),
-            stdin: async_stdin().keys(),
-            stdout: stdout().lock().into_raw_mode().unwrap()
+            environment,
+
+            state: State::Idle,
         }
     }
 
-    pub fn run(&mut self) -> Result<(), ()> {
-        let min_len = 5;
-        let max_len = 12;
-
-        let active_hands = HashSet::from([Hand::Right]);
-        let active_fingers = HashSet::from([Finger::Index, Finger::Middle, Finger::Pinky, Finger::Ring]);
+    pub fn run(&mut self) -> Result<(), io::Error> {
+        self.state = State::Run;
         
-        let mut chars: Vec<u8> = Vec::new();
-
-        self.user_config.key_set.iter().for_each(|(c, x)| 
-            if x.active &&
-               active_hands.contains(&x.hand) &&
-               active_fingers.contains(&x.finger) {
-                chars.push(*c as u8);
-            }
-        );
-        
-        if chars.len() == 0 { panic!("At least one character needs to be active. ") }
-
-        let generate_str = || generate_str(min_len, max_len, chars.as_slice());
-        let mut current = generate_str();
-
-        loop {
-            let next = generate_str();
-
-            write!(
-                self.stdout,
-                "{}{}{}{}{}",
-                termion::clear::All,
-                termion::cursor::Goto(1, 1),
-                current, next,
-                termion::cursor::Goto(1, 2),
-            ).unwrap();
-
-            self.stdout.flush().unwrap();
-
-            if !self.complete_word(&current) {
-                break;
-            }
-
-            current = next;
+        'app: loop {
+            let result = match self.state {
+                State::Stop   => break 'app,
+                State::Run    => self.run_program::<TypePage>(),
+                State::Config => self.run_program::<ConfigPage>(),
+                State::Idle   => panic!("App is idle"),
+            };
+            
+            result?;
         }
 
         Ok(())
     }
 
-    fn complete_word(&mut self, word: &str) -> bool {
-        if word.len() == 0 {
-            return true;
-        }
+    fn run_program<R>(&mut self) -> Result<(), io::Error> 
+        where R: Runnable
+    {
+        self.state = R::run(&mut self.environment)?;
 
-        let mut i: usize = 0;
-        let word = word.as_bytes();
-
-        loop {
-            if let Some(Ok(key)) = self.stdin.next() {
-                match key {
-                    Key::Ctrl('c') => return false,
-                    Key::Char(c) => {
-                        if c == word[i] as char {
-                            write!(
-                                self.stdout, "{c}"
-                            ).unwrap();
-                            
-                            i += 1;
-
-                            if i >= word.len() {
-                                break;
-                            }
-
-                            self.stdout.flush().unwrap();
-                        }
-                    },
-                    _ => ()
-                }
-            }
-        }
-
-        return true;
+        Ok(())
     }
 }
