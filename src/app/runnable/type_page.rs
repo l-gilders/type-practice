@@ -1,14 +1,19 @@
 
+use std::collections::VecDeque;
 use std::io::Write;
-use std::io;
+use std::{env, io};
 
 use termion::event::Key;
 
 use crate::app::environment::Environment;
 use crate::app::state::State;
+use crate::dictionary::Dictionary;
 use crate::dictionary::storage::Storage;
+use crate::terminal::{self, Terminal};
 
 use super::Runnable;
+
+const WORD_QUEUE_LEN: u32 = 5;
 
 pub struct TypePage { }
 
@@ -17,56 +22,59 @@ impl Runnable for TypePage {
         where S: Storage
     {
         let filter = environment.user_config.create_filter();
-        let mut words = environment.dictionary
-            .words_as_iter(&filter);
+        let dictionary = &environment.dictionary;
+        let words = dictionary.words_as_iter(&filter);
 
-        let mut next_word = || {
-            let mut next = words.next().unwrap().clone();
-            next.push(' ');
-            next
-        };
+        let mut word_queue = WordQueue::new(words);
 
-        let mut current = next_word();
+        Self::layout(&mut environment.terminal)?;
 
         loop {
-            let next = next_word();
+            let all_words = word_queue.all();
 
             write!(
-                environment.stdout,
-                "{}{}{}{}{}",
-                termion::clear::All,
-                termion::cursor::Goto(1, 1),
-                current, next,
-                termion::cursor::Goto(1, 2),
+                environment.terminal.stdout,
+                "{}{}{}{}",
+                termion::cursor::Goto(1, 5),
+                termion::clear::AfterCursor,
+                all_words,
+                termion::cursor::Goto(1, 6),
             )?;
+            environment.terminal.stdout.flush()?;
+            
+            let current = word_queue.front();
 
-            environment.stdout.flush()?;
-
-            if let Some(transition) = Self::complete_word(&current, environment)? {
+            if let Some(transition) = Self::complete_word(current, &mut environment.terminal)? {
                 return Ok(transition);
             }
 
-            current = next;
+            word_queue.cycle();
         }
     }
 }
 
 impl TypePage {
-    fn complete_word<S>(word: &str, environment: &mut Environment<S>) -> Result<Option<State>, io::Error> 
-        where S: Storage
-    {
+    fn layout(terminal: &mut Terminal) -> Result<(), io::Error> {
+        let title = "Type Practice App\r\nCTRL + Q: exit\r\nCTRL + T: toggle edit/practice";
+
+        write!(
+            terminal.stdout,
+            "{}
+             {}{}",
+            termion::clear::All,
+            termion::cursor::Goto(1, 1),
+            title,
+        )?;
+
+        Ok(())
+    }
+
+    fn complete_word(word: &str, terminal: &mut Terminal) -> Result<Option<State>, io::Error> {
         if word.len() == 0 {
             return Ok(None);
         }
 
         let mut word = word.as_bytes().iter();
-        let mut print_char = |c: char| -> Result<(), io::Error> {
-            write!(
-                environment.stdout, "{c}"
-            )?;
-
-            environment.stdout.flush()
-        };
 
         loop {
             let next = if let Some(c) = word.next() { 
@@ -76,16 +84,15 @@ impl TypePage {
             }.clone() as char;
 
             'hold: loop {
-                let input = if let Some(Ok(input)) = environment.stdin.next() {
-                    input
-                } else {
-                    continue 'hold;
-                };
+                let input = terminal.next();
 
                 match input {
-                    Key::Char(c) => if c == next { 
-                        print_char(next)?; 
-                        break 'hold;
+                    Key::Char(c) => if c == next {
+                        write!(
+                            terminal.stdout, "{}", c
+                        )?;
+                        terminal.stdout.flush()?;
+                        break 'hold
                     },
                     Key::Ctrl('q') => return Ok(Some(State::Stop)),
                     Key::Ctrl('t') => return Ok(Some(State::Config)),
@@ -93,7 +100,59 @@ impl TypePage {
                 }
             }
         }
+ 
+        // CHANGE THIS YOU BASTARD
+        loop {
+            let input = terminal.next();
+
+            match input {
+                Key::Char(' ') => break,
+                Key::Ctrl('q') => return Ok(Some(State::Stop)),
+                Key::Ctrl('t') => return Ok(Some(State::Config)),
+                _ => ()
+            }
+        }
 
         Ok(None)
+    }
+}
+
+pub struct WordQueue<'a, I>
+    where I: Iterator<Item = &'a String>
+{
+    words: I,
+    queue: VecDeque<&'a String>
+}
+
+impl<'a, I> WordQueue<'a, I> 
+    where I: Iterator<Item = &'a String>
+{
+    pub fn new(mut words: I) -> Self {
+        let mut queue = VecDeque::new();
+        
+        for _ in 0..WORD_QUEUE_LEN {
+            queue.push_back(words.next().unwrap());
+        }
+
+        Self{ words, queue }
+    }
+
+    pub fn front(&self) -> &str {
+        self.queue.front().unwrap()
+    }
+
+    pub fn all(&self) -> String {
+        let mut all = String::new();
+
+        for s in self.queue.iter() {
+            all.push_str(&format!("{s} "))
+        }
+
+        all
+    }
+
+    pub fn cycle(&mut self) {
+        self.queue.pop_front();
+        self.queue.push_back(self.words.next().unwrap());
     }
 }

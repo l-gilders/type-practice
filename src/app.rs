@@ -3,15 +3,18 @@ mod environment;
 mod runnable;
 mod state;
 
-use std::io::{self, stdout};
+use std::io::{self, stdout, Write};
+use std::thread;
+use std::time::Duration;
 
 use termion::async_stdin;
-use termion::raw::IntoRawMode;
-use termion::input::TermRead;
+use termion::event::Key;
+
 
 use crate::app::environment::Environment;
-use crate::dictionary::storage::Storage;
-use crate::dictionary::Dictionary;
+use crate::dictionary::storage::{FileStorage, Storage};
+use crate::dictionary::{self, Dictionary};
+use crate::terminal::{self, Terminal};
 use crate::user_config::UserConfig;
 
 use self::state::State;
@@ -19,7 +22,7 @@ use self::runnable::Runnable;
 use self::runnable::config_page::ConfigPage;
 use self::runnable::type_page::TypePage;
 
-pub struct App<'a, S>
+pub struct App<'a, S> 
     where S: Storage
 {
     environment: Environment<'a, S>,
@@ -29,13 +32,13 @@ pub struct App<'a, S>
 impl<'a, S> App<'a, S> 
     where S: Storage
 {
-    pub fn new(user_config: &'a mut UserConfig, dictionary: &'a Dictionary<S>) -> Self 
+    pub fn new(user_config: &'a mut UserConfig) -> Self 
     {
-        let stdin = async_stdin().keys();
-        let stdout = stdout().lock().into_raw_mode().unwrap();
+        let terminal = Terminal::new();
+        let dictionary = Dictionary::<S>::new();
 
-        let environment = Environment {
-            user_config, dictionary, stdin, stdout
+        let environment: Environment<'a, _> = Environment {
+            user_config, terminal, dictionary, 
         };
 
         App{ 
@@ -48,6 +51,7 @@ impl<'a, S> App<'a, S>
     pub fn run(&mut self) -> Result<(), io::Error> {
         self.state = State::Run;
         
+
         'app: loop {
             let result = match self.state {
                 State::Stop   => break 'app,

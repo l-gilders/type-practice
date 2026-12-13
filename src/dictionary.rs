@@ -2,10 +2,7 @@
 pub mod storage;
 pub mod filter;
 
-use rand::distr::Iter;
-use rand::random;
 use rand::seq::SliceRandom;
-use regex::Regex;
 
 use self::storage::Storage;
 use self::filter::Filter;
@@ -24,7 +21,7 @@ impl<T> Dictionary<T>
         let storage = T::default();
         let mut words = storage.load_words().unwrap();
         words.shuffle(&mut rand::rng());
-
+        
         Dictionary::<T> { 
             storage,
             words

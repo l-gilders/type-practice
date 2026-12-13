@@ -12,6 +12,20 @@ impl KeySet {
         KeySet { values: HashMap::new() }
     }
 
+    pub fn all_keys(&self) -> &HashMap<char, KeyConfig> {
+        &self.values
+    }
+
+    pub fn set_active(&mut self, active: HashSet<char>) {
+        for config in self.values.values_mut() {
+            config.active = if active.contains(&config.key) {
+                true
+            } else {
+                false
+            }
+        }
+    }
+
     pub fn active_keys(&self) -> HashSet<KeyConfig> {
         self.values
             .values()
@@ -19,6 +33,14 @@ impl KeySet {
             .filter(|&conf| conf.active)
             .map(|conf| conf.clone())
             .collect()
+    }
+
+    pub fn toggle_key(&mut self, key: char) {
+        let config = self.values.get_mut(&key);
+        
+        if let Some(config) = config {
+            config.active = !config.active;
+        }
     }
 
     pub fn toggle_keys<I>(&mut self, to_toggle: I)

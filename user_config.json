@@ -1,24 +1,8 @@
 {
   "key_set": {
     "values": {
-      "f": {
-        "key": "f",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Index"
-        ]
-      },
-      "p": {
-        "key": "p",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Pinky"
-        ]
-      },
-      "j": {
-        "key": "j",
+      "h": {
+        "key": "h",
         "active": true,
         "hand_part": [
           "Right",
@@ -33,22 +17,6 @@
           "Middle"
         ]
       },
-      "y": {
-        "key": "y",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Index"
-        ]
-      },
-      "h": {
-        "key": "h",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Index"
-        ]
-      },
       "v": {
         "key": "v",
         "active": true,
@@ -57,100 +25,12 @@
           "Index"
         ]
       },
-      "x": {
-        "key": "x",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Ring"
-        ]
-      },
-      "o": {
-        "key": "o",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Ring"
-        ]
-      },
       "w": {
         "key": "w",
         "active": true,
         "hand_part": [
           "Left",
           "Ring"
-        ]
-      },
-      "s": {
-        "key": "s",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Ring"
-        ]
-      },
-      "m": {
-        "key": "m",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Index"
-        ]
-      },
-      "a": {
-        "key": "a",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Pinky"
-        ]
-      },
-      "u": {
-        "key": "u",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Index"
-        ]
-      },
-      "q": {
-        "key": "q",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Pinky"
-        ]
-      },
-      "g": {
-        "key": "g",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Index"
-        ]
-      },
-      "i": {
-        "key": "i",
-        "active": true,
-        "hand_part": [
-          "Right",
-          "Middle"
-        ]
-      },
-      "d": {
-        "key": "d",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Middle"
-        ]
-      },
-      "r": {
-        "key": "r",
-        "active": true,
-        "hand_part": [
-          "Left",
-          "Index"
         ]
       },
       "b": {
@@ -177,12 +57,76 @@
           "Index"
         ]
       },
-      "t": {
-        "key": "t",
+      "q": {
+        "key": "q",
+        "active": false,
+        "hand_part": [
+          "Left",
+          "Pinky"
+        ]
+      },
+      "j": {
+        "key": "j",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "l": {
+        "key": "l",
+        "active": false,
+        "hand_part": [
+          "Right",
+          "Ring"
+        ]
+      },
+      "f": {
+        "key": "f",
         "active": true,
         "hand_part": [
           "Left",
           "Index"
+        ]
+      },
+      "g": {
+        "key": "g",
+        "active": false,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "s": {
+        "key": "s",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Ring"
+        ]
+      },
+      "o": {
+        "key": "o",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Ring"
+        ]
+      },
+      "m": {
+        "key": "m",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "i": {
+        "key": "i",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Middle"
         ]
       },
       "e": {
@@ -193,12 +137,12 @@
           "Middle"
         ]
       },
-      "l": {
-        "key": "l",
+      "t": {
+        "key": "t",
         "active": true,
         "hand_part": [
-          "Right",
-          "Ring"
+          "Left",
+          "Index"
         ]
       },
       "z": {
@@ -207,6 +151,62 @@
         "hand_part": [
           "Left",
           "Pinky"
+        ]
+      },
+      "r": {
+        "key": "r",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Index"
+        ]
+      },
+      "y": {
+        "key": "y",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "a": {
+        "key": "a",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Pinky"
+        ]
+      },
+      "u": {
+        "key": "u",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Index"
+        ]
+      },
+      "x": {
+        "key": "x",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Ring"
+        ]
+      },
+      "p": {
+        "key": "p",
+        "active": true,
+        "hand_part": [
+          "Right",
+          "Pinky"
+        ]
+      },
+      "d": {
+        "key": "d",
+        "active": true,
+        "hand_part": [
+          "Left",
+          "Middle"
         ]
       }
     }
